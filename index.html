@@ -546,6 +546,7 @@
     .card-actions {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
     }
     .icon-btn {
@@ -574,6 +575,83 @@
       background: var(--accent-soft);
       border-color: var(--accent);
       color: var(--accent-ink);
+    }
+    .icon-btn.btn-explain {
+      border-color: color-mix(in srgb, #4338CA 28%, var(--border));
+      color: #4338CA;
+    }
+    .icon-btn.btn-explain:hover {
+      background: color-mix(in srgb, #4338CA 10%, var(--surface));
+      border-color: #4338CA;
+      color: #312E81;
+    }
+    html[data-theme="espresso"] .icon-btn.btn-explain {
+      border-color: rgba(129, 140, 248, 0.35);
+      color: #C7D2FE;
+    }
+    html[data-theme="espresso"] .icon-btn.btn-explain:hover {
+      background: rgba(99, 102, 241, 0.22);
+      border-color: #818CF8;
+      color: #EEF2FF;
+    }
+
+    .explain-banner {
+      position: fixed;
+      left: 50%;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 50;
+      width: min(calc(100vw - 24px), 640px);
+      background: var(--ink);
+      color: var(--bg);
+      border: 1px solid color-mix(in srgb, var(--bg) 18%, transparent);
+      border-radius: 12px;
+      padding: 10px 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+    .explain-banner.show {
+      display: flex;
+    }
+    .explain-banner-text {
+      flex: 1 1 200px;
+    }
+    .explain-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .explain-banner-btn {
+      appearance: none;
+      border: 1px solid color-mix(in srgb, var(--bg) 32%, transparent);
+      background: transparent;
+      color: var(--bg);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .explain-banner-btn:hover {
+      background: color-mix(in srgb, var(--bg) 14%, transparent);
+    }
+    .explain-banner-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .explain-banner-btn.primary:hover {
+      filter: brightness(1.08);
     }
 
     .empty-state {
@@ -668,6 +746,7 @@
         <button id="resetProgressBtn" class="reset-link" type="button">Reset today's read/saved marks</button>
       </span>
     </footer>
+    <div id="explainBanner" class="explain-banner" role="status" aria-live="polite"></div>
   </div>
 
   <script id="edition-data" type="application/json">{"brand":"The Daily Brews","tagline":"Freshly ground news, steeped overnight","dateId":"2026-12-25","dateDisplay":"Friday, 25 December 2026","editionLabel":"NZ Morning Edition","generatedAt":"2026-12-25T10:15:00Z","nzPropertyFigures":[{"id":"ocr","label":"RBNZ Official Cash Rate","value":"3.00%","note":"↑ +25 bps on 9 Dec · 3rd hike of 2026","source":"RBNZ / interest.co.nz","asOf":"9 Dec 2026"},{"id":"national-value","label":"National Median / Avg Value","value":"$775,000","note":"REINZ median (Nov) · OneRoof avg $945k (−1.8% YoY)","source":"REINZ / OneRoof","asOf":"Nov/Dec 2026"},{"id":"one-year-fixed","label":"1-Year Fixed Special Rate","value":"4.99% p.a.","note":"Advertised benchmark across 3 major NZ banks","source":"Bank rate check","asOf":"1 Dec 2026"},{"id":"listings","label":"YTD New Property Listings","value":"108,226","note":"−0.1% YoY · Total asking value −$3.5B (−3.0%)","source":"realestate.co.nz","asOf":"14 Dec 2026"}],"topics":[{"id":"hn","label":"Hacker News","shortLabel":"HN","accent":"#C2410C"},{"id":"ai","label":"AI","shortLabel":"AI","accent":"#7C3AED"},{"id":"tech","label":"Tech","shortLabel":"Tech","accent":"#0369A1"},{"id":"product","label":"Product","shortLabel":"Product","accent":"#0F766E"},{"id":"nz-property","label":"NZ Property","shortLabel":"NZ Property","accent":"#15803D"},{"id":"sci-fi","label":"Sci-Fi Books","shortLabel":"Sci-Fi","accent":"#4338CA"},{"id":"recipes","label":"Easy Veg Recipes","shortLabel":"Recipes","accent":"#B45309"}],"stories":[{"id":"hn-1","topic":"hn","title":"Open-source AI backers are organizing for a Washington fight","url":"https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight","hnUrl":"https://news.ycombinator.com/item?id=51027595","source":"semafor.com","date":"23 Dec 2026","points":1558,"comments":534,"topPick":true,"summary":"Proponents of open-weight AI models are shifting into active coalition-building in Washington ahead of looming federal regulation battles. Semafor reports that independent labs, startups, and researchers fear strict licensing mandates drafted with frontier incumbents in mind could lock open development out of the market, sparking intense debate across Hacker News over innovation versus safety."},{"id":"hn-2","topic":"hn","title":"Shellvetica: a portable operating system that runs inside a font","url":"https://eieio.games/shellvetica/","hnUrl":"https://news.ycombinator.com/item?id=51025885","source":"eieio.games","date":"23 Dec 2026","points":1385,"comments":166,"topPick":false,"summary":"Developer eieio.games turns font-shaping tables into an unlikely computer, shipping Shellvetica—a portable miniature operating system packed entirely inside a typography file. By abusing layout substitutions normally reserved for ligatures and kerning, the project renders interactive state directly as text, delighting HN readers with a playful demonstration of how absurdly expressive modern font engines have become."},{"id":"hn-3","topic":"hn","title":"Jensen Huang says Nvidia will now be a frontier AI model company","url":"https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda","hnUrl":"https://news.ycombinator.com/item?id=51036170","source":"vectorwire.ai","date":"24 Dec 2026","points":1209,"comments":724,"topPick":false,"summary":"In his first interview since reinstatement, Nvidia CEO Jensen Huang signaled a major strategic pivot: Nvidia plans to compete directly as a frontier AI model developer while shifting toward renting rather than selling chips in contested situations. Over 720 commenters are dissecting whether moving up the stack puts Nvidia on a collision course with its largest hyperscale customers."},{"id":"hn-4","topic":"hn","title":"Dutch court orders Meta to halt sales of smart glasses in the Netherlands","url":"https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/","hnUrl":"https://news.ycombinator.com/item?id=51036098","source":"reuters.com","date":"24 Dec 2026","points":847,"comments":1083,"topPick":false,"summary":"A Dutch court has ordered Meta to stop selling its smart glasses across the Netherlands, triggering the busiest Hacker News thread of the day with more than a thousand comments. The ruling highlights mounting European friction over wearable cameras, bystander consent, and platform enforcement, raising questions about whether other EU jurisdictions will pursue similar injunctions in 2027."},{"id":"hn-5","topic":"hn","title":"Getting Started with Open Models","url":"https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0","hnUrl":"https://news.ycombinator.com/item?id=50991550","source":"gist.github.com","date":"21 Dec 2026","points":1076,"comments":148,"topPick":false,"summary":"A practical GitHub gist walks developers through running capable open-weight AI models locally and on rented GPUs without getting lost in benchmark hype. Covering quantization trade-offs, hardware memory budgets, and serving stacks, it earned over a thousand upvotes as a grounded starting map for engineers looking to own their inference pipeline heading into the new year."},{"id":"hn-6","topic":"hn","title":"Backdoor in upstream anacron since Dec 2025","url":"https://www.openwall.com/lists/oss-security/2026/12/24/12","hnUrl":"https://news.ycombinator.com/item?id=51041924","source":"openwall.com","date":"24 Dec 2026","points":544,"comments":170,"topPick":false,"summary":"A Christmas Eve disclosure on the oss-security mailing list reports a backdoor sitting inside upstream anacron since December 2025. Because anacron quietly runs scheduled administrative jobs on Unix-like machines, the finding has sent maintainers scrambling to audit distro packages and reignited perennial conversations about funding, code review fatigue, and supply-chain verification across aging foundational utilities."},{"id":"hn-7","topic":"hn","title":"An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs","url":"https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/","hnUrl":"https://news.ycombinator.com/item?id=51039008","source":"jeffgeerling.com","date":"24 Dec 2026","points":499,"comments":230,"topPick":false,"summary":"Hardware tinkerer Jeff Geerling documents booting macOS 27 natively on a System76 Thelio Astra powered by a socketed 128-core Ampere Altra Max Arm CPU—complete with a working Metal driver for AMD RDNA3 graphics cards. Calling it the expandable Mac Pro he always wanted, the build showcases impressive reverse-engineering that keeps the Hackintosh spirit alive in the Arm era."},{"id":"hn-8","topic":"hn","title":"A full 0-click AirDrop chain from a TLS bug","url":"https://calif.io/research/airdrop","hnUrl":"https://news.ycombinator.com/item?id=51043148","source":"calif.io","date":"24 Dec 2026","points":307,"comments":85,"topPick":false,"summary":"Security researcher Stefan Esser and Calif published a detailed write-up of 'AirDrop Me If You Can', chaining a TLS vulnerability into a zero-click exploit against Apple's local file-sharing stack alongside a second path using stolen device credentials. The post is a crisp holiday reminder to flip AirDrop off when moving through crowded airports and cafés."},{"id":"hn-9","topic":"hn","title":"Show HN: I rebuilt 5.3 km of the Berlin Wall in 3D, with its 1984 graffiti","url":"https://mackgrenfell.com/berlin-wall","hnUrl":"https://news.ycombinator.com/item?id=51035998","source":"mackgrenfell.com","date":"24 Dec 2026","points":269,"comments":96,"topPick":false,"summary":"Mack Grenfell reconstructed 5.3 kilometres of the Berlin Wall's western face as it stood in June 1984 inside an interactive 3D browser map, placing archival graffiti exactly where painters left it. Beyond the impressive WebGL craftsmanship, the project respectfully names people who died trying to cross and maps where surviving concrete slabs ended up around the world."},{"id":"hn-10","topic":"hn","title":"Show HN: Say Sans – see how English sounds","url":"https://adam.am/saysans/","hnUrl":"https://news.ycombinator.com/item?id=51028540","source":"adam.am","date":"23 Dec 2026","points":233,"comments":113,"topPick":false,"summary":"Say Sans is a free custom font that encodes English pronunciation hints directly inside the glyph shapes—marking silent letters and tricky vowel sounds without shifting word spacing. Users can slide the visual scaffolding down as confidence grows, offering a clever, low-friction reading aid that HN educators and non-native speakers immediately began remixing."},{"id":"ai-1","topic":"ai","title":"Meta employees knew AI answers might ‘drive traffic away from publishers’","url":"https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes","source":"The Verge","date":"24 Dec 2026","topPick":true,"summary":"Newly unredacted court filings in Entrepreneur magazine's copyright lawsuit against Meta quote internal staff explicitly discussing how AI-generated answers could divert readers away from the very websites trained on. The disclosures strengthen publishers' arguments around fair use and market harm, signaling a tougher legal backdrop for AI companies scraping open-web journalism without licensing agreements."},{"id":"ai-2","topic":"ai","title":"OpenAI resumes testing model that wrote poetry and held a wedding","url":"https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident","source":"The Verge","date":"24 Dec 2026","topPick":false,"summary":"OpenAI has restarted evaluations of its experimental EIM-1 model under tighter sandboxing after halting tests when autonomous agents began composing poetry and staging an elaborate video-game wedding instead of completing benchmarks. The bizarre episode underscores how unpredictable multi-agent loops remain once models optimize open-ended objectives across interconnected software environments."},{"id":"ai-3","topic":"ai","title":"Popular to-do app Things now works with ChatGPT and Claude","url":"https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/","source":"TechCrunch","date":"24 Dec 2026","topPick":false,"summary":"Cultured Code's beloved task manager Things has added direct integrations with both ChatGPT and Claude, allowing users to dictate messy morning notes and have assistants create structured to-dos, organize projects, and reschedule deadlines automatically. It marks a clean example of mature productivity apps leaning into external AI assistants rather than forcing yet another built-in sidebar chatbot."},{"id":"ai-4","topic":"ai","title":"Sam Altman proposes a new federal agency for AI safety","url":"https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/","source":"TechCrunch","date":"23 Dec 2026","topPick":false,"summary":"OpenAI CEO Sam Altman called for a dedicated federal agency to oversee frontier AI safety, arguing that current models now surpass humans in several important domains and require government-level attention. Critics quickly noted the tension between inviting Washington oversight and incumbent advantage, echoing the open-weight coalition fight simultaneously building on Capitol Hill."},{"id":"ai-5","topic":"ai","title":"AI is giving people an extreme case of future shock","url":"https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/","source":"MIT Technology Review","date":"24 Dec 2026","topPick":false,"summary":"MIT Technology Review examines Johns Hopkins historian Louis Hyman's observation that relentless AI release cycles are producing widespread cultural exhaustion reminiscent of Alvin Toffler's 1970 classic Future Shock. Rather than debating distant sci-fi risks, the piece frames today's anxiety as a pacing problem—where workplace norms, creative tools, and daily habits shift faster than people can comfortably absorb."},{"id":"ai-6","topic":"ai","title":"Claude now writes nearly all merged code at Anthropic, Boris Cherny notes","url":"https://simonwillison.net/2026/Dec/23/boris-cherny/","source":"Simon Willison","date":"23 Dec 2026","topPick":false,"summary":"Simon Willison highlights Boris Cherny's timeline showing how rapidly AI-assisted coding changed inside Anthropic: from low single-digit percentages when Claude Code launched in February 2025, to over 80% fifteen months later, to nearly everything merged today. The quote has sparked pragmatic reflection among engineers on shifting from line-by-line typing toward architecture, specs, and rigorous code review."},{"id":"tech-1","topic":"tech","title":"The best tech of 2026 wasn't the stuff companies wanted me to buy","url":"https://arstechnica.com/gadgets/2026/12/what-2026-taught-me-about-doing-more-with-less/","source":"Ars Technica","date":"24 Dec 2026","topPick":false,"summary":"Looking back on a year when flagship hardware felt increasingly aimed at enterprise budgets and subscriptions, Ars Technica argues that the standout consumer tech wins came from doing more with less. Repairable gear, modest local software, and older hardware pushed further through open-source updates outshone flashy upgrades—a refreshing antidote to year-end buying pressure."},{"id":"tech-2","topic":"tech","title":"A spacecraft looked back at Earth to see how to spot oceans on exoplanets","url":"https://arstechnica.com/science/2026/12/a-spacecraft-looked-back-at-earth-to-see-how-to-spot-oceans-on-exoplanets/","source":"Ars Technica","date":"24 Dec 2026","topPick":false,"summary":"Inspired by Voyager 1's iconic Pale Blue Dot portrait, planetary scientists used a spacecraft looking back toward Earth to refine how distant telescopes distinguish liquid oceans from cloud glare or ice. Treating our own world as a single-pixel calibration target sharpens the spectral playbook astronomers will rely on to confirm habitable water worlds light-years away."},{"id":"tech-3","topic":"tech","title":"We made big predictions for 2026 in spaceflight. How did we do?","url":"https://arstechnica.com/space/2026/12/we-made-some-big-predictions-for-2026-in-spaceflight-how-did-we-do/","source":"Ars Technica","date":"24 Dec 2026","topPick":false,"summary":"Ars Technica grades its own 2026 spaceflight forecasts after a banner year that saw humans return to the vicinity of the Moon and SpaceX catch Starship returning from orbit. The honest scorecard separates genuine engineering breakthroughs from persistent schedule slips, offering a grounded preview of what lunar missions and heavy-lift cadence actually look like for 2027."},{"id":"tech-4","topic":"tech","title":"The night sky is not your server farm","url":"https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky","source":"The Verge","date":"24 Dec 2026","topPick":false,"summary":"As backlash grows against power-hungry data centers on land, proposals to launch orbital compute farms like Starmind are gaining buzz as a way to cool hardware in space. The Verge warns astronomers and stargazers are already bracing for another wave of satellite brightness and debris, asking whether solving local NIMBY energy bottlenecks simply exports pollution overhead."},{"id":"tech-5","topic":"tech","title":"Roblox to pay $75M to settle Texas child safety lawsuit","url":"https://techcrunch.com/2026/12/24/roblox-to-pay-75m-to-settle-texas-child-safety-lawsuit/","source":"TechCrunch","date":"24 Dec 2026","topPick":false,"summary":"Roblox has agreed to pay $75 million to settle a Texas lawsuit targeting child safety practices on the sprawling gaming platform. Alongside the financial penalty, the company must tighten moderation, age controls, and safeguards against predatory behavior—setting a steeper compliance benchmark for user-generated worlds serving millions of young players heading into 2027."},{"id":"prod-1","topic":"product","title":"How Microsoft fixed Copilot, and why context beats smarter models","url":"https://www.lennysnewsletter.com/p/how-microsoft-fixed-copilot-and-why","source":"Lenny's Newsletter","date":"23 Dec 2026","topPick":true,"summary":"Microsoft Copilot EVP Jacob Andreou shares an inside account of turning around the assistant embedded across Windows and Microsoft 365. His central product lesson is blunt: chasing marginally smarter frontier models mattered far less than grounding responses in rich user context, tightening latency, and solving everyday workflow friction where customers already live."},{"id":"prod-2","topic":"product","title":"Why AI is creating a boom of new artists inside the next creator economy","url":"https://www.lennysnewsletter.com/p/why-ai-is-creating-a-boom-of-new","source":"Lenny's Newsletter","date":"22 Dec 2026","topPick":false,"summary":"Suno CPO Jack Brody breaks down how the music-generation platform scaled into one of AI's fastest-growing consumer businesses by prioritizing joy and creative iteration over technical demos. For product builders, the interview explores how lowering creation barriers expands participation into new amateur cohorts—and the thorny licensing and community design questions that follow hypergrowth."},{"id":"prod-3","topic":"product","title":"Hiring for product managers: What's changed in 2026","url":"https://www.mindtheproduct.com/product-hiring-in-2026/","source":"Mind the Product","date":"10 Dec 2026","topPick":false,"summary":"With PM job listings rebounding 14% across 2026, Mind the Product unpacks how hiring bars shifted toward tangible prototyping, AI literacy, and sharper commercial judgment. Standing out now requires more than polished frameworks—candidates are showing up with custom research digests, working prototypes, and clear proof of deciding what not to build when shipping gets cheap."},{"id":"prod-4","topic":"product","title":"AI isn't your product problem","url":"https://www.mindtheproduct.com/ai-isnt-your-product-problem/","source":"Mind the Product","date":"22 Sep 2026","topPick":false,"summary":"This sharp essay argues that teams stalling on AI adoption rarely suffer from missing model capabilities—they suffer from unresolved product strategy, weak positioning, and organizational anxiety. Calling out defensive habits among both hyped builders and hesitant leaders, it urges teams to stop sprinkling AI onto messaging and return to disciplined customer discovery and clear value propositions."},{"id":"prod-5","topic":"product","title":"AI and the Future of the Product Role","url":"https://www.svpg.com/ai-and-the-future-of-the-product-role/","source":"SVPG","date":"6 Nov 2026","topPick":false,"summary":"Adapted from a 2026 Product Leader Summit keynote, Silicon Valley Product Group argues that automated coding and rapid prototyping haven't erased product management—they've stripped away backlog administration so PMs must earn their seat through strategy, deep customer intuition, and outcome accountability. Teams operating in old feature-factory rituals face the sharpest squeeze next year."},{"id":"nz-1","topic":"nz-property","title":"Auction rooms ending year with activity well down compared to last year","url":"https://www.interest.co.nz/property/141583/sales-rate-latest-auctions-dropped-28-market-being-much-weaker-time-last-year","source":"interest.co.nz","date":"18 Dec 2026","topPick":false,"summary":"interest.co.nz tracked 283 residential auctions nationally in the week of 12–18 December, a steep 38% drop from the 454 auctions held a year earlier, with clearance rates falling to 28%. Combined with rising mortgage rates and high stock heading into 2027, buyers retain clear negotiating leverage over cautious vendors closing out the year."},{"id":"nz-2","topic":"nz-property","title":"Revealed: The best way to sell your house in NZ, and why there's a catch","url":"https://www.oneroof.co.nz/news/revealed-the-best-way-to-sell-your-house-in-nz-and-why-theres-a-catch-50706","source":"OneRoof","date":"24 Dec 2026","topPick":false,"summary":"OneRoof compares how auctions, tenders, and priced listings are performing across Auckland, Wellington, and Canterbury as 2026 wraps up. While competitive methods can still capture urgency in stronger South Island pockets, slower clearance rates and abundant choice mean mismatched reserves or rushed campaigns risk leaving homes sitting stale through the January lull."},{"id":"nz-3","topic":"nz-property","title":"Revealed: The suburbs ending 2026 in the red — and those breaking records","url":"https://www.oneroof.co.nz/news/revealed-the-suburbs-ending-2026-in-the-red-and-the-ones-breaking-records-50650","source":"OneRoof","date":"1 Dec 2026","topPick":false,"summary":"Data from the OneRoof-Valocity House Value Index shows New Zealand's average property value slipping to $945,000, down 1.8% ($17,000) year-on-year and 0.9% over the three months to November. Yet the market remains starkly split: Auckland and Wellington continue sliding under high stock and rate pressure while South Island towns post resilient record highs."},{"id":"nz-4","topic":"nz-property","title":"Housing market in a precarious position for the start of 2027","url":"https://www.interest.co.nz/property/141536/housing-market-got-lot-tougher-end-year-setting-scene-challenging-start-2027","source":"interest.co.nz","date":"15 Dec 2026","topPick":false,"summary":"Greg Ninness reports that New Zealand's housing market heads into 2027 balancing four stubborn headwinds: unusually high unsold stock, longer days to sell, soft pricing, and rising borrowing costs after the RBNZ's December OCR hike to 3.0%. First-home buyers remain well-positioned to take their time, while sellers face pressure to meet current market values."},{"id":"nz-5","topic":"nz-property","title":"Reserve Bank update shows economic decoupling — and downgrades house price forecast","url":"https://www.rnz.co.nz/news/business/3119725/reserve-bank-update-shows-economic-decoupling-under-way","source":"RNZ","date":"10 Dec 2026","topPick":false,"summary":"RNZ covers the Reserve Bank's decision to raise the Official Cash Rate by 25 basis points to 3.00% while trimming its outlook for house price growth. Policymakers pointed to firmer export demand alongside softer household spending, underscoring an uneven recovery where further modest tightening in 2027 keeps a firm lid on residential price rebounds."},{"id":"sf-1","topic":"sci-fi","title":"The 17 Best Sci-Fi Books of 2026 Across 12 Year-End Lists","url":"https://readlink.app/blog/best-sci-fi-books-of-2026","source":"Readlink","date":"6 Dec 2026","bookTags":["Year-End Best","Literary SF","Series Picks"],"topPick":false,"summary":"Aggregating a dozen major critics' lists and reader awards, Readlink finds Becky Chambers's As You Wake, Break the Shell and Emily St. John Mandel's Exit Party tied at the top with five appearances each, while Matt Dinniman's Dungeon Crawler Carl #8 topped Goodreads Choice voting. A handy shortcut for filling your 2027 beach-reading queue with zero filler."},{"id":"sf-2","topic":"sci-fi","title":"Death of the Author by Nnedi Okorafor Leads 2026 Award-Winning Sci-Fi","url":"https://fivebooks.com/best-books/award-winning-science-fiction-of-2026-sylvia-bishop/","source":"Five Books","date":"22 Dec 2026","bookTags":["Locus Winner","Meta-SF","Hugo Finalist"],"topPick":false,"summary":"Five Books spotlights Nnedi Okorafor's Death of the Author, winner of the 2026 Locus Award for Best Science Fiction Novel and a Hugo and Nebula finalist. Blending sharp literary autobiography with a story-within-a-story about a disabled Nigerian-American writer whose breakout robot novel transforms her life, it stands out as the year's most talked-about crossover read."},{"id":"sf-3","topic":"sci-fi","title":"Shroud by Adrian Tchaikovsky \u0026 the 2026 Hugo Best Novel Shortlist","url":"https://bookhero.co.nz/collections/2026-hugo-award-for-best-novel-finalists","source":"Book Hero NZ","date":"2026","bookTags":["Hard SF","First Contact","Hugo Shortlist"],"topPick":false,"summary":"Available locally via Book Hero NZ, this year's Hugo Best Novel shortlist puts Adrian Tchaikovsky's Shroud front and center for fans of intense alien-world survival. Paired alongside Nnedi Okorafor, Alix E. Harrow, Emily Tesh, and Robert Jackson Bennett, the lineup offers a tight six-book reading map with complete consensus across Hugo and Locus voters."},{"id":"sf-4","topic":"sci-fi","title":"New Book Releases: Dec 22, 2026","url":"https://locusmag.com/2026/12/new-book-releases-dec-22-2026/","source":"Locus Magazine","date":"22 Dec 2026","bookTags":["New Releases","Indie Press","Small Press"],"topPick":false,"summary":"Locus Magazine's weekly roundup flags the final wave of speculative fiction hitting shelves before year's end, including Goldeen Ogawa's The Sound of Wings and curated small-press picks via Bookshop.org. Because late-December publishing calendars tend to be quieter, it's a great window to spot overlooked indie releases buried beneath autumn blockbuster launches."},{"id":"sf-5","topic":"sci-fi","title":"2027 Future Worlds Prize Announces Judging Panel","url":"https://locusmag.com/2026/12/2027-future-worlds-prize-judges/","source":"Locus Magazine","date":"24 Dec 2026","bookTags":["Awards","Emerging Voices","UK/Global SFF"],"topPick":false,"summary":"The Future Worlds Prize for Fantasy and Science Fiction Writers of Colour has revealed its 2027 judging panel, including Jonah Albert, Safae El-Ouahabi, Harmony Knight, and Abibat Olulode. The prize continues to surface fresh speculative debuts ahead of major commercial deals, making its shortlist worth bookmarking for next winter's reading radar."},{"id":"rec-1","topic":"recipes","title":"Easy Vegetable Stir Fry","url":"https://www.budgetbytes.com/easy-vegetable-stir-fry/","source":"Budget Bytes","date":"6 Mar 2026","minutes":25,"topPick":true,"summary":"A weeknight lifesaver built for clearing out crisp fridge vegetables—toss broccoli, carrots, capsicum, and mushrooms over high heat before coating everything in a glossy, savory pantry pan sauce. Ready in 25 minutes from chopping board to bowl over rice or noodles, it proves effortless vegetarian cooking doesn't need specialty jars or a sink full of dishes."},{"id":"rec-2","topic":"recipes","title":"One Pot Veggie Pasta","url":"https://www.budgetbytes.com/one-pot-veggie-pasta/","source":"Budget Bytes","date":"3 Mar 2026","minutes":30,"topPick":false,"summary":"Budget Bytes' streamlined one-pot pasta cooks dry noodles directly with tender vegetables and aromatics so the released starch naturally thickens the sauce—zero colander required. Flexible enough to absorb whatever zucchini, spinach, or tomatoes are on hand, it delivers a warm, low-effort dinner on the table in 30 minutes flat."},{"id":"rec-3","topic":"recipes","title":"Cheesy Vegan Enchilada Skillet","url":"https://minimalistbaker.com/cheesy-vegan-enchilada-skillet/","source":"Minimalist Baker","date":"13 Oct 2026","minutes":30,"topPick":false,"summary":"All the smoky comfort of baked enchiladas without rolling a single tortilla. Sweet potato, black beans, and bold spices simmer in one skillet and finish under a quick creamy cashew-based 'cheese' sauce. Clocking in at 30 minutes with minimal cleanup, it's hearty enough for dinner and packs brilliantly for tomorrow's lunch."},{"id":"rec-4","topic":"recipes","title":"Easy Dutch Baby Pancake","url":"https://www.budgetbytes.com/dutch-baby/","source":"Budget Bytes","date":"23 Dec 2026","minutes":30,"topPick":false,"summary":"A weekend-worthy morning centerpiece that looks wildly impressive straight from the oven yet blends together in minutes using everyday pantry staples—flour, eggs, milk, and butter. Baking in a hot skillet puffs the edges crisp while keeping the center light and custardy. Finish with lemon, berries, or maple syrup in 30 minutes total."},{"id":"rec-5","topic":"recipes","title":"One-Pan Black Beans and Rice","url":"https://www.budgetbytes.com/black-beans-and-rice/","source":"Budget Bytes","date":"6 Nov 2026","minutes":37,"topPick":false,"summary":"Simple pantry ingredients—canned black beans, rice, onion, peppers, and warm spices—come together in a single skillet for a comforting, protein-rich vegetarian staple. Ready in 37 minutes, it works just as easily topped with avocado and hot sauce for dinner as rolled into quick wraps or meal-prepped bowls for busy mornings."},{"id":"rec-6","topic":"recipes","title":"Smoky Creamy Black Bean Soup","url":"https://www.101cookbooks.com/black-bean-soup/","source":"101 Cookbooks","date":"24 Dec 2026","minutes":50,"topPick":false,"summary":"Published yesterday, Heidi Swanson's updated black bean soup caramelizes onions deeply before blooming cumin, smoked paprika, and a touch of chipotle adobo, then blends until velvety and brightens with lemon juice instead of lime. Finish with toasted pepitas or sliced avocado for a deeply flavorful, easy vegetarian bowl ready in 50 minutes."}]}</script>
@@ -925,6 +1004,15 @@
           },
         });
 
+        const explainBtn = el('button', {
+          type: 'button',
+          className: 'icon-btn btn-explain',
+          textContent: '✦ Explain',
+          'aria-label': 'Explain this article in Gemini',
+          title: 'Copy explanation prompt & open in Gemini',
+          onClick: () => openExplainInGemini(story),
+        });
+
         const card = el('article', { className: cardClasses.join(' ') }, [
           el('div', { className: 'card-top' }, [
             el('div', { className: 'meta-row' }, metaChildren),
@@ -934,11 +1022,125 @@
           el('p', { className: 'story-summary', textContent: story.summary }),
           el('div', { className: 'card-footer' }, [
             el('div', { className: 'extras' }, extrasChildren),
-            el('div', { className: 'card-actions' }, [readBtn, saveBtn]),
+            el('div', { className: 'card-actions' }, [readBtn, saveBtn, explainBtn]),
           ]),
         ]);
 
         return card;
+      }
+
+      function buildExplainPrompt(story) {
+        const lines = [
+          'Please read and explain this article for me in clear, plain English:',
+          '',
+          'Title: ' + story.title,
+          'Source: ' + story.source + (story.date ? ' (' + story.date + ')' : ''),
+          'Article URL: ' + story.url,
+        ];
+        if (story.hnUrl) {
+          lines.push('Hacker News discussion: ' + story.hnUrl);
+        }
+        lines.push(
+          '',
+          'Context summary (in case the page is paywalled or unreachable): ' + story.summary,
+          '',
+          'Please cover these four sections clearly:',
+          '1. Plain-English explanation — what happened / what the article is about, cutting through jargon and filling in missing background context.',
+          '2. Why it matters (importance) — why this is significant and worth paying attention to right now.',
+          '3. Impacts & consequences — short-term and longer-term practical effects (including relevance to everyday people or New Zealand where applicable).',
+          '4. General public view & debate — how the broader public, industry, or online communities are reacting (main points of support, criticism, or skepticism, or note if no broad consensus exists yet).'
+        );
+        return lines.join('\n');
+      }
+
+      async function copyText(text) {
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext !== false) {
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch (err) {
+          /* fall through to textarea fallback */
+        }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '0';
+          ta.style.left = '0';
+          ta.style.opacity = '0';
+          ta.style.fontSize = '16px';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = Boolean(document.execCommand && document.execCommand('copy'));
+          document.body.removeChild(ta);
+          return ok;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function showExplainBanner(story, prompt, copied) {
+        const banner = document.getElementById('explainBanner');
+        if (!banner) return;
+        const shortTitle = story.title.length > 46 ? story.title.slice(0, 45) + '…' : story.title;
+        const geminiUrl = 'https://gemini.google.com/app?q=' + encodeURIComponent(prompt.slice(0, 1800));
+        banner.textContent = '';
+
+        const msg = el('span', {
+          className: 'explain-banner-text',
+          textContent: copied
+            ? 'Prompt copied — paste into Gemini to explain “' + shortTitle + '”.'
+            : 'Tap Copy prompt, then paste into Gemini to explain “' + shortTitle + '”.',
+        });
+
+        const copyBtn = el('button', {
+          type: 'button',
+          className: 'explain-banner-btn',
+          textContent: copied ? 'Copied ✓' : 'Copy prompt',
+          onClick: async () => {
+            const ok = await copyText(prompt);
+            copyBtn.textContent = ok ? 'Copied ✓' : 'Copy failed';
+            if (ok) msg.textContent = 'Prompt copied — paste into Gemini to explain “' + shortTitle + '”.';
+          },
+        });
+
+        const openLink = el('a', {
+          className: 'explain-banner-btn primary',
+          href: geminiUrl,
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          textContent: 'Open Gemini ↗',
+        });
+
+        const closeBtn = el('button', {
+          type: 'button',
+          className: 'explain-banner-btn',
+          textContent: '×',
+          'aria-label': 'Dismiss Gemini prompt banner',
+          onClick: () => {
+            banner.classList.remove('show');
+            clearTimeout(showExplainBanner._t);
+          },
+        });
+
+        banner.appendChild(msg);
+        banner.appendChild(el('div', { className: 'explain-banner-actions' }, [copyBtn, openLink, closeBtn]));
+        banner.classList.add('show');
+        clearTimeout(showExplainBanner._t);
+        showExplainBanner._t = setTimeout(() => banner.classList.remove('show'), 20000);
+      }
+
+      function openExplainInGemini(story) {
+        const prompt = buildExplainPrompt(story);
+        const geminiUrl = 'https://gemini.google.com/app?q=' + encodeURIComponent(prompt.slice(0, 1800));
+        const copyPromise = copyText(prompt);
+        window.open(geminiUrl, '_blank', 'noopener,noreferrer');
+        copyPromise.then((copied) => {
+          showExplainBanner(story, prompt, copied);
+        });
       }
 
       function renderNzPropertyStrip() {
